@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, AudioWaveform, BookOpen, Check, Headphones, MapPin, Search } from 'lucide-react';
 import Travel from './App';
+import Hangul from './Hangul';
 import TipDiagram from './TipDiagram';
 import './handbook.css';
 
@@ -17,14 +18,15 @@ function getRoute() { return location.hash.replace(/^#\/?/, '').split('/'); }
 function normalized(value: string) { return value.normalize('NFKC').toLowerCase(); }
 const allProducts = ['すべて', 'Logic Pro', 'Nexus 5'];
 function AppHeader({ section }: { section: 'home' | 'dtm' }) {
-  return <header className="hb-header"><a className="hb-brand" href="#/"><span className="hb-logo"><BookOpen size={21}/></span>Personal Handbook</a><nav aria-label="メインメニュー"><a href="#/" aria-current={section === 'home' ? 'page' : undefined}>ホーム</a><a href="#/dtm" aria-current={section === 'dtm' ? 'page' : undefined}>DTM</a><a href="#/spots">旅行</a></nav></header>;
+  return <header className="hb-header"><a className="hb-brand" href="#/"><span className="hb-logo"><BookOpen size={21}/></span>Personal Handbook</a><nav aria-label="メインメニュー"><a href="#/" aria-current={section === 'home' ? 'page' : undefined}>ホーム</a><a href="#/dtm" aria-current={section === 'dtm' ? 'page' : undefined}>DTM</a><a href="#/hangul">한글</a><a href="#/spots">旅行</a></nav></header>;
 }
 function Home() {
   return <div className="hb hb-home"><AppHeader section="home"/><main className="hb-main">
-    <section className="hb-intro"><h1>Personal<br/>Handbook<span>.</span></h1><p>制作のヒントと、旅のしおり。</p></section>
+    <section className="hb-intro"><h1>Personal<br/>Handbook<span>.</span></h1><p>制作のヒントと、ことばの学び、旅のしおり。</p></section>
     <section className="hb-collections" aria-label="コンテンツ">
       <a className="hb-collection hb-music" href="#/dtm"><div className="hb-tile-top"><span className="hb-tile-icon"><AudioWaveform size={29}/></span><span>{tips.length} TIPS</span></div><div className="hb-wave" aria-hidden="true">{[18,44,31,74,53,22,85,110,68,37,57,97,64,35,73,46,92,59,29,49,17,64,34,20].map((height,i)=><i key={i} style={{height: height+'px'}}/>)}</div><div><h2>DTM Toolbox</h2><p>Logic Pro・Nexus 5の便利機能</p></div><span className="hb-tile-bottom">ライブラリを開く <ArrowRight size={19}/></span></a>
       <a className="hb-collection hb-travel" href="#/spots"><img src={import.meta.env.BASE_URL+'images/seoul-at-dusk.jpg'} alt="夕暮れのソウル"/><div className="hb-travel-content"><div className="hb-tile-top"><span className="hb-tile-icon"><MapPin size={26}/></span></div><div><h2>Seoul Notes</h2><p>ソウルの本屋、音楽、おいしいもの。</p></div><span className="hb-tile-bottom">旅行しおりを開く <ArrowRight size={19}/></span></div></a>
+      <a className="hb-collection hb-hangul-tile" href="#/hangul"><div className="hb-tile-top"><span>LANGUAGE NOTES</span></div><div className="hb-hangul-glyph" lang="ko">한글</div><div><h2>Hangul Notes</h2><p>毎朝の1単語と母音の復習</p></div><span className="hb-tile-bottom">学習ノートを開く <ArrowRight size={19}/></span></a>
     </section>
     <section className="hb-latest"><div className="hb-section-head"><h2>最近追加したTips</h2><a href="#/dtm">すべて見る <ArrowRight size={15}/></a></div>{tips.slice(0,3).map(tip=><a className="hb-recent-row" key={tip.id} href={'#/dtm/'+tip.id}><span><small>{tip.product} · {tip.date}</small><strong>{tip.title}</strong></span><ArrowUpRight size={18}/></a>)}</section>
   </main><footer className="hb-footer">Personal Handbook · Seoul photo: <a href="https://commons.wikimedia.org/wiki/File:Seoul_at_Dusk.jpg" target="_blank" rel="noreferrer">Markrosenrosen</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> (cropped)</footer></div>;
@@ -58,8 +60,8 @@ export default function Handbook() {
   const [route,setRoute] = useState(getRoute);
   useEffect(()=>{const change=()=>setRoute(getRoute());window.addEventListener('hashchange',change);return()=>window.removeEventListener('hashchange',change);},[]);
   const [view,id=''] = route;
-  const section = view==='dtm'?'dtm':view===''?'home':'travel';
-  useEffect(()=>{document.title=section==='dtm'?'DTM Toolbox — Personal Handbook':section==='home'?'Personal Handbook':'Seoul Notes — 私の旅のしおり'; if(section!=='travel') document.documentElement.lang='ja';},[section]);
+  const section = view==='dtm'?'dtm':view==='hangul'?'hangul':view===''?'home':'travel';
+  useEffect(()=>{document.title=section==='dtm'?'DTM Toolbox — Personal Handbook':section==='hangul'?'Hangul Notes — Personal Handbook':section==='home'?'Personal Handbook':'Seoul Notes — 私の旅のしおり'; if(section!=='travel') document.documentElement.lang='ja';},[section]);
   useEffect(()=>{if(section!=='travel') window.scrollTo(0,0);},[section,id]);
-  return section==='dtm'?<Dtm id={id}/>:section==='home'?<Home/>:<Travel/>;
+  return section==='dtm'?<Dtm id={id}/>:section==='hangul'?<Hangul/>:section==='home'?<Home/>:<Travel/>;
 }
