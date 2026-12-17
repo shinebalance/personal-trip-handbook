@@ -1,0 +1,17 @@
+{
+  "id": "record-midi-fx",
+  "title": "Record MIDI to Track Here",
+  "product": "Logic Pro",
+  "date": "2026-12-07",
+  "tags": ["MIDI FX", "フレーズ生成", "MIDI編集"],
+  "summary": "アルペジエーターなどの加工結果をMIDIノートとして確定し、ピアノロールで手直しする。",
+  "steps": [
+    "ソフトウェア音源トラックにArpeggiatorなどのMIDI FXを挿入する。",
+    "録音したい最後のMIDI FXスロットの右側の矢印からRecord MIDI to Track Hereを選択する。",
+    "演奏を録音し、生成結果をMIDIリージョンにする。",
+    "MIDI FXをバイパスして、録音結果をピアノロールで編集する。"
+  ],
+  "example": "自動生成したリフや連打から面白い部分だけを採用し、手打ちで仕上げる。",
+  "note": "LogicのMIDI FXを対象とする。Nexus内部のARPとは別の処理。",
+  "source": "https://support.apple.com/guide/logicpro/lgcp423beea5/mac"
+}

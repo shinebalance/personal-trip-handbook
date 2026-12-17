@@ -91,6 +91,7 @@ export default function App() {
 
   return <>
     <a href="#main" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main')?.focus(); }}>{t.details}</a>
+    <div className="hb-travel-back shell"><a href="#/"><ArrowRight size={15} style={{transform: 'rotate(180deg)'}}/> Personal Handbook</a></div>
     <header className="site-header shell">
       <a className="brand" href="#/spots" onClick={reset} aria-label="Seoul Notes"><span className="brand-icon"><BookOpen size={23} strokeWidth={1.6} /></span><span><strong>Seoul <em>notes</em><span>.</span></strong><small>{t.subtitle}</small></span></a>
       <div className="language-switch" role="group" aria-label={t.language}><Globe2 size={16} />{(['ja', 'ko', 'en'] as Locale[]).map(lang => <button key={lang} lang={lang} className={locale === lang ? 'active' : ''} aria-pressed={locale === lang} onClick={() => changeLocale(lang)}>{({ ja: '日本語', ko: '한국어', en: 'EN' })[lang]}</button>)}</div>

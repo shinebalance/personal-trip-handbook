@@ -1,0 +1,17 @@
+{
+  "id": "noise-gate-sidechain",
+  "title": "Noise Gate — 外部サイドチェイン",
+  "product": "Logic Pro",
+  "date": "2026-12-17",
+  "tags": ["編曲", "リズム", "サイドチェイン"],
+  "summary": "ドラムのリズムで長いパッドを刻む。ベタ打ちのコードをシンコペーションへ。",
+  "steps": [
+    "持続音のパッドを用意し、Audio FX → Dynamics → Noise Gate を挿入する。",
+    "プラグイン上部の Side Chain でリズムのトリガーとなるドラムを選ぶ。必要なら専用バスを使う。",
+    "Gate を選び、ドラムのアタックで開くように Threshold を調整する。",
+    "Attack 1 ms、Hold 30 ms、Release 50 ms を目安に調整。Reduction は最大減衰から試す。"
+  ],
+  "example": "2-stepのドラムに合わせてパッドを刻む。キックやスネアなど一部だけに反応させたい場合はトリガーを分離するかサイドチェインのフィルターを使う。",
+  "note": "設定値は試作の目安。DuckerではなくGateを使用する。",
+  "source": "https://support.apple.com/guide/logicpro/use-noise-gate-lgcef1bec259/mac"
+}

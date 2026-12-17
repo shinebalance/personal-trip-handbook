@@ -1,0 +1,17 @@
+{
+  "id": "selection-based-processing",
+  "title": "Selection-Based Processing",
+  "product": "Logic Pro",
+  "date": "2026-12-06",
+  "tags": ["ボーカル加工", "オーディオ編集"],
+  "summary": "歌詞の一部分だけにエフェクトを焼き込む。専用トラックやオートメーションが不要。",
+  "steps": [
+    "オーディオリージョンまたはMarqueeツールで加工範囲を選択する。",
+    "機能 → Selection-Based Processingを開き、エフェクトを追加する。",
+    "範囲を分割したい場合はSplit at Marquee Borders、原音と比較したい場合はCreate New Takeを選ぶ。",
+    "Previewで確認し、必要ならAdd Effect Tailを有効にしてApply。"
+  ],
+  "example": "語尾だけのTremolo、ラジオボイス、ディレイの反復など。A/Bのエフェクトセットを比較できる。",
+  "note": "加工済みオーディオになるため、パラメーターを変更するには再処理する。",
+  "source": "https://support.apple.com/guide/logicpro/lgcp58245be1/mac"
+}

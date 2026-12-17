@@ -1,0 +1,17 @@
+{
+  "id": "poly-arpeggiator",
+  "title": "Arpeggiator — Polyモード",
+  "product": "Nexus 5",
+  "date": "2026-12-03",
+  "tags": ["編曲", "リズム", "フレーズ生成"],
+  "summary": "分散和音ではなく、コード全体を一定のリズムで刻む。",
+  "steps": [
+    "コードスタブ向けの音色をロードし、ARPタブのMainアルペジエーターを有効にする。",
+    "ModeをPolyに切り替える。",
+    "パターンのステップを編集し、好みのリズムを設定する。",
+    "コードを入力し、違う和音やリズムパターンも試す。"
+  ],
+  "example": "UK Garageのコードスタブ。和音とリズムを切り分けて試行錯誤できる。",
+  "note": "Main ARPのLock Patternを使うとパターンを維持した音色探しにも応用できる。",
+  "source": "https://refx.com/nexus/manual/"
+}

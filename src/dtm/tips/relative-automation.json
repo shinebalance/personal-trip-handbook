@@ -1,0 +1,17 @@
+{
+  "id": "relative-automation",
+  "title": "Relative Automation",
+  "product": "Logic Pro",
+  "date": "2026-12-03",
+  "tags": ["ミキシング", "オートメーション"],
+  "summary": "既存の細かな音量カーブを残したまま、補正用のカーブを重ねる。",
+  "steps": [
+    "オートメーションモードをTouchまたはLatchにする。",
+    "同じモードのメニューからRelativeを選択する。",
+    "R-TouchまたはR-Latchの状態で再生し、フェーダーを操作する。",
+    "調整が済んだらReadに戻し、必要に応じて相対カーブを編集する。"
+  ],
+  "example": "ツインボーカルの細かな音量調整を済ませた後、サビ全体のバランスだけを補正する。",
+  "note": "対象はVolume、Pan、Send Level。元のカーブと相対カーブを別々に編集できる。",
+  "source": "https://support.apple.com/guide/logicpro/lgcpb1a6ab26/mac"
+}

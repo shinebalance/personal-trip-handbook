@@ -1,4 +1,14 @@
-# Seoul notes.
+# Personal Handbook
+
+旅行しおり（Seoul Notes）とDTM Toolboxを収録した個人用ハンドブックです。
+
+- `#/`: メインページ
+- `#/dtm`: DTM Tipsの検索・閲覧・実践メモ
+- `#/spots`: 既存の旅行しおり
+
+DTM記事の追加方法は [DTM Toolboxの運用](docs/dtm-library.md)。
+
+## Seoul notes.
 
 薄いグリーンとやわらかな陰影でまとめた、自分用の韓国旅行しおり。React + TypeScript + Viteで静的サイトを生成し、GitHub Pagesに配置します。日本語・한국어・Englishを切り替えられます。
 
