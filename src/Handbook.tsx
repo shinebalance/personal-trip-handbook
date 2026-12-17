@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, AudioWaveform, BookOpen, Check, Headphones, MapPin, Search } from 'lucide-react';
 import Travel from './App';
+import TipDiagram from './TipDiagram';
 import './handbook.css';
 
 type Tip = { id: string; title: string; product: 'Logic Pro' | 'Nexus 5'; date: string; tags: string[]; summary: string; steps: string[]; example: string; note: string; source: string };
@@ -42,7 +43,7 @@ function Dtm({ id }: { id: string }) {
   return <div className="hb hb-dtm"><AppHeader section="dtm"/><main className="hb-main">
   <a className="hb-back" href={id?'#/dtm':'#/'}><ArrowLeft size={17}/>{id?'Tips一覧':'ホーム'}</a>
   {id ? detail ? <article className="hb-detail"><div className="hb-meta">{detail.product} <span>·</span> {detail.date}</div><h1>{detail.title}</h1><p className="hb-lead">{detail.summary}</p><div className="hb-tags">{detail.tags.map(t=><span key={t}>{t}</span>)}</div>
-  <section><h2>操作手順</h2><ol className="hb-steps">{detail.steps.map((step,i)=><li key={i}>{step}</li>)}</ol></section><section><h2>活用例</h2><p>{detail.example}</p><p className="hb-note">{detail.note}</p></section><a className="hb-source" href={detail.source} target="_blank" rel="noreferrer">公式マニュアル <ArrowUpRight size={16}/></a>
+  <TipDiagram id={detail.id}/><section><h2>操作手順</h2><ol className="hb-steps">{detail.steps.map((step,i)=><li key={i}>{step}</li>)}</ol></section><section><h2>活用例</h2><p>{detail.example}</p><p className="hb-note">{detail.note}</p></section><a className="hb-source" href={detail.source} target="_blank" rel="noreferrer">公式マニュアル <ArrowUpRight size={16}/></a>
   <section className="hb-practice"><h2>実践メモ</h2><label className="hb-done"><input type="checkbox" checked={!!practice[detail.id]?.done} onChange={e=>update(detail.id,{done:e.target.checked})}/>実践済み</label><label htmlFor="practice-memo">試した設定・気づいたこと</label><textarea id="practice-memo" rows={5} value={practice[detail.id]?.memo||''} onChange={e=>update(detail.id,{memo:e.target.value})} placeholder="例：Holdを長めにすると自然に聞こえた"/><small>{localAvailable?'ステータス・メモはこのブラウザにのみ保存されます。':'このブラウザでは保存できません。'}</small></section>
   </article> : <p>該当するTipsが見つかりません。</p> : <>
     <div className="hb-dtm-heading"><div><div className="hb-meta"><Headphones size={17}/> PRODUCTION NOTES</div><h1>DTM Toolbox<span>.</span></h1><p>あとで試したい制作テクニックのライブラリ。</p></div><div className="hb-count"><strong>{tips.length}</strong><span>Tips</span></div></div>

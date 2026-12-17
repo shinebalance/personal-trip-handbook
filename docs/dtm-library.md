@@ -16,3 +16,7 @@
 - `#/dtm`: DTM Toolbox
 - `#/dtm/<id>`: 記事詳細
 - `#/spots`・`#/wishes`・`#/itinerary`・`#/notes`・`#/picross`: 既存の旅行しおり（従来の詳細URLも維持）
+
+## 図解
+
+各Tipsには原理や処理前後を示す図解を追加する。`src/TipDiagram.tsx` の記事ID別定義とSVGを編集する。模式図であることを明記する。外部ライブラリ不要。
